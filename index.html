@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re:Vive - Transform Your Assets into Sustainable Value</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* KODE CSS LENGKAP ADA DI SINI */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-green: #2E8B57; --secondary-blue: #1E90FF; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        /* ... DAN SETERUSNYA (SEMUA KODE CSS) ... */
+    </style>
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo-container">
+                <div class="logo-graphic">Re:Vive</div>
+                <div class="logo-text">Re:Vive</div>
+            </a>
+            <!-- NAVIGATION LINKS -->
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#consultation">Consultation</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToConsultation()">
+                <i class="fas fa-calendar-check"></i> Free Consultation
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in-up">
+            <div class="hero-logo-large">Re:Vive</div>
+            <h1>Transform Your Assets into Sustainable Value</h1>
+            <p>Leverage our ESG consulting and technology solutions to optimize asset performance, reduce costs, and drive meaningful environmental and social impact.</p>
+            <button class="cta-button" onclick="scrollToConsultation()">
+                <i class="fas fa-leaf"></i> Start Your ESG Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTIONS LAINNYA (Services, Marketplace, Consultation, dll) -->
+    <!-- ... -->
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // SMOOTH SCROLLING
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // FILTER ASSETS
+        function filterAssets(category) {
+            const assets = document.querySelectorAll('.asset-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            filterBtns.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || 
+                   (category === 'all' && btn.textContent.includes('All Assets'))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            assets.forEach(asset => {
+                if (category === 'all' || asset.getAttribute('data-category') === category) {
+                    asset.style.display = 'block';
+                } else {
+                    asset.style.display = 'none';
+                }
+            });
+        }
+
+        // FUNGSI LAINNYA...
+        function scrollToConsultation() {
+            document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function viewAsset(assetType) {
+            alert(`Viewing details for ${assetType}`);
+        }
+
+        function submitAssessment() {
+            alert('Thank you for your submission!');
+        }
+    </script>
+</body>
+</html>
